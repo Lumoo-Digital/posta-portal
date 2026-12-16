@@ -1,0 +1,1 @@
+import"./inter-tight-BEPw4nN-.js";import{t as e}from"./slides-visuals-CP5duS2s.js";var t=document.getElementById(`grid`);for(let[n,r]of Object.entries(e)){let e=document.createElement(`div`);e.className=`cell`,e.innerHTML=`<h2>${r.titulo}</h2><small>${n}</small><div class="box is-active"><div class="s-vfig">${r.fig()}</div></div>`,t.append(e)}

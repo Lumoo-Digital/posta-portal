@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Escolha das imagens | POSTA!</title>
+    <style>:root{--paper:#f5f3ee;--ink:#0a0a0a;--blue:#2a39db}*{box-sizing:border-box;margin:0}body{background:var(--paper);color:var(--ink);padding:32px;font-family:system-ui,sans-serif}h1{letter-spacing:-.03em;font-size:28px}.lead{color:#0a0a0aa6;max-width:70ch;margin:8px 0 28px}h2{border-top:2px solid var(--ink);margin:36px 0 4px;padding-top:16px;font-size:20px}.topic{margin:18px 0 26px}.topic h3{margin-bottom:8px;font-size:15px}.topic h3 small{color:#0a0a0a8c;font-weight:400}.row{gap:12px;padding-bottom:6px;display:flex;overflow-x:auto}figure{flex:none;position:relative}figure img{object-fit:cover;background:#ddd;border:3px solid #0000;width:auto;max-width:320px;height:280px;display:block}figure.pick img{border-color:var(--blue)}figcaption{background:var(--ink);color:#fff;border-radius:99px;padding:2px 8px;font-size:13px;font-weight:700;position:absolute;top:6px;left:6px}figure.pick figcaption{background:var(--blue)}</style>
+  </head>
+  <body>
+    <h1>Escolha das imagens (Pinterest)</h1>
+    <p class="lead">Cada tópico tem de 5 a 6 opções numeradas. A borda azul é a que eu escolheria. Diga os números que preferir, ou "ok" para ficar com as minhas.</p>
+    <div id="root"></div>
+    <script>
+      const base = 'https://i.pinimg.com/474x/'
+      const data = [
+        ['Encontro 1 · Redes sociais', [
+          ['videos-curtos', 'Vídeos curtos', ['ba/8c/88/ba8c88a2db00059364f8211046d260a9','75/11/ab/7511ab480931f4b4f2ddca9ff6a9cdb0','e7/6c/08/e76c08319aedc6861dba8df3d8b3c6a2','15/72/34/15723403b0fb3787930612918f716ce6','8c/f2/9d/8cf29d1ea1e121ebafc1aad7c4028da1','63/f3/02/63f3026d5078509d9ca904bb142f51eb']],
+          ['posts', 'Posts: carrossel e post único', ['06/80/73/06807350ce7eee871aff7c20a13f9ec7','4b/c4/2b/4bc42b8dbd389b6e7cb2c9c0e66d5270','53/b2/0e/53b20e5986d374d8e830b1d8bf80db47','ac/9d/00/ac9d0013f5159d533050a1c2ccf27c10','f6/dc/3c/f6dc3c88199fd43404b542abbf33b2e3']],
+          ['stories', 'Stories: cards e destaques', ['cb/0b/7b/cb0b7bfc857324513da0de03e39a72d1','fe/09/e3/fe09e3421b95223590af8a4cd59cfb80','a5/9b/1e/a59b1ec2b3e850be18c722ef957efc98','15/ac/63/15ac632465e1216b3241b13564c8e196','f8/30/0b/f8300b834397d512c5fe4fd4b536e9df']],
+          ['nichos', 'Nichos', ['78/8b/c1/788bc1aab45792e310e59d8291b6bc60','95/b3/ff/95b3ffe8c60cffc11180fa98d23e6875','ec/8f/fe/ec8ffed4cbe89c635e1e19f2f50d4018','a1/b2/53/a1b253bddfd285c0e1bb8b3766aba8ff','86/d3/35/86d335566f0af3a5204332a5a97f05a1']],
+          ['recorrencia', 'Recorrência', ['76/f0/00/76f000bab4c99a1903443f4cdeb1063a','38/b2/4a/38b24a5d5fe3565151cdc37f62edb916','01/3a/55/013a552d29eb25a96121fef3e4988943','db/26/7b/db267b9092cdc614f41027a7791982ee','a6/d5/3f/a6d53fc6da265cfaed39c2dd074e5275']],
+          ['algoritmo', 'Algoritmo', ['99/0e/24/990e245f21daac6fcacee549f3a7b7f4','20/19/1e/20191ebd67c6ff3c14655406398694e5','63/37/9e/63379ee5ddf0ce16e6e4f6bece50a715','fd/fc/4f/fdfc4f109e0327255480d6dfeeeb73f0','f5/18/a1/f518a1985f489b86d65e13ceeddb7a03']],
+          ['horarios', 'Horários de postagem', ['41/9f/e2/419fe2efe39af8a1bf14e4894014187c','b7/7c/04/b77c045dafba9c424ac05fe819ac87db','1b/be/79/1bbe79a84a6a8445798476f691e1e2c6','11/b8/f7/11b8f77641a87156b9b297eb35b8d798']],
+          ['influencers', 'Influencers', ['93/84/59/938459058787cb093068613c1a366139','64/5a/49/645a49c303c2695e7650f924c97812a5','d7/64/5c/d7645c749c8410e620dd8ecfed8e6053','d4/ea/32/d4ea32b18eaffaa77c5022699ef10415']],
+          ['parcerias', 'Parcerias', ['22/13/24/221324e1be94980629f3342e610bd5c1','cd/a8/6f/cda86ff9ac97c8ec22bd767d3a12391a','df/5b/87/df5b87d8e826c604b88ed3516bd6ee42','51/de/e1/51dee1c079f2990139cf1efcc1fefb98','14/94/43/149443994519332a197db1a95dcd47d7']],
+        ]],
+        ['Encontro 2 · Equipamentos e captação', [
+          ['microfone', 'Microfone', ['0a/d9/47/0ad9471e6c7cb6dec3d2a0a86fb2b9f0','93/60/23/9360236b8742f278b08e66be7dca0c1d','a9/5e/76/a95e7654905b213bf78b18038bd6e1de','6e/b4/78/6eb478faadd9ef14659a83ae3d25829c','a1/ea/ac/a1eaacf8a7ed447eed98ac90e3fad3ed']],
+          ['tripe', 'Tripé', ['fb/d9/2a/fbd92af0e5f0b7ad50165b27bc478dd1','a0/27/df/a027dfb4e9b8f0e0302fc7bb62c75a59','ba/4e/cc/ba4ecc3ea3f1200b45aff51b2b86950a','d3/ab/b9/d3abb9fa89c4b815708ec9d0161448e7','48/0d/c4/480dc41083f45bf158cc5df284c6b863']],
+          ['iluminacao', 'Iluminação', ['86/93/da/8693da3123e6ee58bd162d9110d3745a','26/ba/98/26ba98d9b1f72ccc69a0768c6078be36','82/24/20/822420ffa9ab9068b492cca036c4c05c','8c/43/5d/8c435db8a4fdded2b6c27743e034c345','74/4c/6b/744c6b861b29ae1799915d222f596ab8']],
+          ['secundarios', 'Secundários: gimbal e cage', ['f9/fe/f0/f9fef0a7b192255c9ff7cb34348bc106','22/09/2c/22092c365fe0f0a7372574b8cf8f3801','44/29/27/4429275c7fca6e13506fe6d161e2c74c','25/53/5b/25535b7d47b0dd91826f0914b8adc99f','dd/c0/d2/ddc0d2499ca25c7c40dc54d557e38817']],
+          ['conhecer-o-nicho', 'Conhecer o seu nicho', ['71/6e/42/716e426b271aa704da16d05adc9273ae','ff/b0/17/ffb017b444be65128656b1ba62e10982','b1/fb/3c/b1fb3cf100ad48175e6828a208bcb2ff','cf/67/29/cf6729d9ea95bc7b3eb37ad3b6c3f21f','32/cb/fd/32cbfd22ef4cb7983a1d07fb6dc0add2']],
+          ['equipamentos-basicos', 'Equipamentos básicos', ['7b/72/4c/7b724ce378ac548b776f97302ed282bb','09/78/b6/0978b621c8a75133881166b3b0347562','55/0f/e1/550fe101a271b97470a5c31d12175e0b','ba/bb/27/babb27512d89f75ed64371883a267985','ef/66/42/ef6642ee71456e47ead2370f52b5c9a1']],
+          ['linhas-editoriais', 'Linhas editoriais', ['43/ab/55/43ab55905121a36ef1b819604eb2d51f','73/fe/35/73fe35bcc1f42e1d3b71a8c1bf766fed','09/5c/94/095c94edb1df4e0b3edbb98954cd2456','0e/9b/5f/0e9b5fce882b0a692a856f5553287d78','89/e4/66/89e466f9e78d2b797e2cb08dd93592bd']],
+          ['pilares', 'Pilares bem definidos', ['0b/4a/b5/0b4ab55d81b96778e47db16fcf55c54f','19/df/92/19df92aba837c4bf73e2cfdedf9871ac','a9/a9/87/a9a987e69fde9d5ec824488c10072517','5c/5b/33/5c5b335d45535d76fa5149ab7dd4545f','a2/c4/29/a2c42940837e853b92d1027fd3385b6b']],
+          ['proposito', 'Propósito', ['20/bf/09/20bf09ea06f949c05bf9f2a273736f39','f1/2d/2e/f12d2e0320b7948e3c555c62307f503b','2b/fe/1a/2bfe1a7dc6a53bb645f4657b717d2864','4b/db/47/4bdb47ebc97d80c70b684fb78b0a3825','2b/91/d3/2b91d30c293c03cd04de9322b46b64f5']],
+        ]],
+        ['Encontro 3 · Ferramentas e tráfego', [
+          ['capcut', 'CapCut', ['0a/4f/ac/0a4fac2d567d042651d5c49cf0c21826','e0/f5/a9/e0f5a9f7379c5d5e8075dba91ff1d155','d2/1e/22/d21e22885fada9b430de8260a002f354']],
+          ['edits', 'Edits', ['31/7e/2c/317e2c518de83f88d836af0224d6c8d6','47/c6/3f/47c63f7367b43294de76eb843ba9396f','e9/86/01/e98601cd586c7d02365bfa6b5971d615','94/73/a1/9473a19f7e50177dc6b10972560ae681','d2/a6/ef/d2a6ef1aa409e100c7511a27708e003e']],
+          ['canva', 'Canva', ['c7/88/a4/c788a4e21ae4fc772a6e2962bc794254','e8/51/ef/e851ef0e4777991d4701424d1cb974f1','f7/d5/bc/f7d5bcf34e8a21c9d021c76f8240e91b','16/d9/05/16d905719fe2eaa4d48a1ce3ecc49b90','01/e6/e5/01e6e57dd78ef41a4ba273a689e66e5f']],
+          ['como-funciona', 'Como funciona (tráfego)', ['7b/43/9f/7b439f8297745129771c68d035bab1e7','09/9c/e5/099ce5533b0300a134d7917d5fad0470','cf/1c/9f/cf1c9f132b7c2d2b51056ef32e15d737','c2/0d/64/c20d64f1b1730d20b072663756b8181b','32/24/3f/32243fb63e42bfe7d7155dacba3d5e04']],
+          ['estrategias', 'Estratégias (tráfego)', ['e9/f5/ed/e9f5ed18cf33b9ea9b9a75daf85bad9d','f5/06/68/f506682f289eea1a47af6dc69a5ebdcb','f6/07/4f/f6074f86a15630a2c4a15b1241615258','bb/5e/f8/bb5ef8f31c90d03373e602a1ec6157b0','62/5b/4a/625b4a6487ed081a85150e12519b4a1d']],
+        ]],
+      ]
+      // opção escolhida por tópico (número, começando em 1). Vazio = ainda não escolhi.
+      const picks = {
+        'videos-curtos': 2, posts: 4, stories: 2, nichos: 3, recorrencia: 2, algoritmo: 3, horarios: 3,
+        influencers: 1, parcerias: 3, microfone: 4, tripe: 3, iluminacao: 3, secundarios: 5,
+        'conhecer-o-nicho': 3, 'equipamentos-basicos': 2, 'linhas-editoriais': 4, pilares: 2, proposito: 5,
+        capcut: 3, canva: 1, 'como-funciona': 2, estrategias: 1,
+        // edits: sem escolha (todas as opções eram anúncios de outro produto); fica o número grande
+      }
+      const root = document.getElementById('root')
+      for (const [grupo, topicos] of data) {
+        const h = document.createElement('h2'); h.textContent = grupo; root.append(h)
+        for (const [id, titulo, imgs] of topicos) {
+          const t = document.createElement('div'); t.className = 'topic'
+          t.innerHTML = '<h3></h3><div class="row"></div>'
+          t.querySelector('h3').innerHTML = titulo + ' <small>(' + id + ')</small>'
+          const row = t.querySelector('.row')
+          imgs.forEach((p, k) => {
+            const f = document.createElement('figure')
+            if (picks[id] === k + 1) f.className = 'pick'
+            const im = document.createElement('img'); im.src = base + p + '.jpg'; im.referrerPolicy = 'no-referrer'; im.loading = 'lazy'
+            const c = document.createElement('figcaption'); c.textContent = k + 1
+            f.append(im, c); row.append(f)
+          })
+          root.append(t)
+        }
+      }
+    </script>
+  </body>
+</html>
